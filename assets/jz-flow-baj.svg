@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <!-- 画布 -->
+  <rect width="960" height="540" fill="#EEF1F5"/>
+
+  <!-- 页眉 -->
+  <rect x="60" y="42" width="168" height="30" rx="15" fill="none" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="144" y="62" text-anchor="middle" font-size="13" fill="#0369A1" letter-spacing="1">百安居业务</text>
+  <text x="60" y="116" font-size="30" font-weight="700" fill="#0F172A">家装跟单 · 全流程链路</text>
+  <text x="900" y="62" text-anchor="end" font-size="13" fill="#64748B">客户分派 → 签约合同 · 全线上化</text>
+  <line x1="60" y1="134" x2="900" y2="134" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 五阶段主线：卡片 w=140，圆心间距 168 -->
+  <!-- 阶段 1 -->
+  <g>
+    <rect x="58" y="196" width="140" height="88" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="128" cy="214" r="12" fill="#0369A1"/>
+    <text x="128" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="128" y="246" text-anchor="middle" font-size="16" font-weight="600" fill="#0F172A">客户分派</text>
+    <text x="128" y="270" text-anchor="middle" font-size="12" fill="#64748B">立即分单</text>
+  </g>
+  <path d="M205 240 h18 m-5 -5 l5 5 -5 5" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 阶段 2 -->
+  <g>
+    <rect x="226" y="196" width="140" height="88" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="296" cy="214" r="12" fill="#0369A1"/>
+    <text x="296" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="296" y="246" text-anchor="middle" font-size="16" font-weight="600" fill="#0F172A">意向沟通</text>
+    <text x="296" y="270" text-anchor="middle" font-size="12" fill="#64748B">首呼跟进</text>
+  </g>
+  <path d="M373 240 h18 m-5 -5 l5 5 -5 5" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 阶段 3 -->
+  <g>
+    <rect x="394" y="196" width="140" height="88" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="464" cy="214" r="12" fill="#0369A1"/>
+    <text x="464" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="464" y="246" text-anchor="middle" font-size="16" font-weight="600" fill="#0F172A">上门量房</text>
+    <text x="464" y="270" text-anchor="middle" font-size="12" fill="#64748B">量房签到</text>
+  </g>
+  <path d="M541 240 h18 m-5 -5 l5 5 -5 5" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 阶段 4 -->
+  <g>
+    <rect x="562" y="196" width="140" height="88" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="632" cy="214" r="12" fill="#0369A1"/>
+    <text x="632" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">4</text>
+    <text x="632" y="246" text-anchor="middle" font-size="16" font-weight="600" fill="#0F172A">方案报价</text>
+    <text x="632" y="270" text-anchor="middle" font-size="12" fill="#64748B">方案会审</text>
+  </g>
+  <path d="M709 240 h18 m-5 -5 l5 5 -5 5" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 阶段 5 -->
+  <g>
+    <rect x="730" y="196" width="140" height="88" rx="10" fill="#0F172A"/>
+    <circle cx="800" cy="214" r="12" fill="#FFFFFF"/>
+    <text x="800" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">5</text>
+    <text x="800" y="246" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF">签约合同</text>
+    <text x="800" y="270" text-anchor="middle" font-size="12" fill="#CBD5E1">风控审核</text>
+  </g>
+
+  <!-- 主线下方的节点状态说明 -->
+  <text x="480" y="322" text-anchor="middle" font-size="13" fill="#64748B">每一阶段的动作、时间与责任人线上留痕，节点状态实时同步</text>
+
+  <!-- 辅助通道：异常与兜底 -->
+  <rect x="58" y="368" width="812" height="104" rx="10" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <text x="86" y="406" font-size="15" font-weight="600" fill="#0F172A">异常与兜底</text>
+  <g font-size="13" fill="#475569">
+    <rect x="86" y="422" width="128" height="30" rx="15" fill="#FFFFFF"/>
+    <text x="150" y="442" text-anchor="middle">异常跟进</text>
+    <rect x="230" y="422" width="128" height="30" rx="15" fill="#FFFFFF"/>
+    <text x="294" y="442" text-anchor="middle">回收流转</text>
+    <rect x="374" y="422" width="128" height="30" rx="15" fill="#FFFFFF"/>
+    <text x="438" y="442" text-anchor="middle">风控审核</text>
+    <rect x="518" y="422" width="128" height="30" rx="15" fill="#FFFFFF"/>
+    <text x="582" y="442" text-anchor="middle">服务信息维护</text>
+    <rect x="662" y="422" width="128" height="30" rx="15" fill="#FFFFFF"/>
+    <text x="726" y="442" text-anchor="middle">跟单项目数据</text>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <rect width="960" height="540" fill="#EEF1F5"/>
+  <rect x="60" y="42" width="96" height="30" rx="15" fill="none" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="108" y="62" text-anchor="middle" font-size="13" fill="#0369A1" letter-spacing="1">设计目标</text>
+  <text x="60" y="116" font-size="30" font-weight="700" fill="#0F172A">两阶段迭代规划</text>
+  <text x="900" y="62" text-anchor="end" font-size="13" fill="#64748B">MVP 思路 · 有序落地</text>
+  <line x1="60" y1="134" x2="900" y2="134" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 阶段 1 -->
+  <g>
+    <rect x="60" y="160" width="150" height="150" rx="10" fill="#0369A1"/>
+    <text x="135" y="222" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">阶段 1</text>
+    <text x="135" y="252" text-anchor="middle" font-size="14" fill="#DCEBF7">基础能力</text>
+  </g>
+  <g>
+    <rect x="226" y="160" width="674" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="250" y="196" font-size="17" font-weight="600" fill="#0F172A">线索池基础能力</text>
+    <g font-size="13" fill="#0F172A">
+      <rect x="250" y="216" width="104" height="32" rx="16" fill="#F4F6F8"/>
+      <text x="302" y="237" text-anchor="middle">高效录入</text>
+      <rect x="370" y="216" width="104" height="32" rx="16" fill="#F4F6F8"/>
+      <text x="422" y="237" text-anchor="middle">筛选查看</text>
+      <rect x="490" y="216" width="104" height="32" rx="16" fill="#F4F6F8"/>
+      <text x="542" y="237" text-anchor="middle">流转分配</text>
+      <rect x="610" y="216" width="130" height="32" rx="16" fill="#F4F6F8"/>
+      <text x="675" y="237" text-anchor="middle">记录自动保存</text>
+    </g>
+    <text x="250" y="286" font-size="12.5" fill="#64748B">线索数据 100% 线上化，提升销售谈单效率</text>
+  </g>
+
+  <!-- 迭代箭头 -->
+  <path d="M480 318 v24 m0 0 l-6 -7 m6 7 l6 -7" stroke="#94A3B8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="502" y="338" font-size="13" fill="#64748B">迭代扩展</text>
+
+  <!-- 阶段 2 -->
+  <g>
+    <rect x="60" y="352" width="150" height="150" rx="10" fill="#0F172A"/>
+    <text x="135" y="414" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">阶段 2</text>
+    <text x="135" y="444" text-anchor="middle" font-size="14" fill="#CBD5E1">系统能力</text>
+  </g>
+  <g>
+    <rect x="226" y="352" width="674" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="250" y="388" font-size="17" font-weight="600" fill="#0F172A">加速转化系统能力</text>
+    <g font-size="13" fill="#0F172A">
+      <rect x="250" y="408" width="130" height="32" rx="16" fill="#F4F6F8"/>
+      <text x="315" y="429" text-anchor="middle">线索挖掘工具</text>
+      <rect x="396" y="408" width="104" height="32" rx="16" fill="#F4F6F8"/>
+      <text x="448" y="429" text-anchor="middle">AI 工具箱</text>
+      <rect x="516" y="408" width="104" height="32" rx="16" fill="#F4F6F8"/>
+      <text x="568" y="429" text-anchor="middle">可商业化</text>
+    </g>
+    <text x="250" y="478" font-size="12.5" fill="#64748B">从单一工具沉淀为平台能力，支撑客户增长与商业转化</text>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <rect width="960" height="540" fill="#EEF1F5"/>
+  <rect x="60" y="42" width="96" height="30" rx="15" fill="none" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="108" y="62" text-anchor="middle" font-size="13" fill="#0369A1" letter-spacing="1">数据反馈</text>
+  <text x="60" y="116" font-size="30" font-weight="700" fill="#0F172A">上线前后 · 关键指标对比</text>
+  <text x="900" y="62" text-anchor="end" font-size="13" fill="#64748B">满意度问卷 + 业务数据 · 前后一个月</text>
+  <line x1="60" y1="134" x2="900" y2="134" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 四指标卡 -->
+  <g>
+    <rect x="60" y="152" width="405" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="84" y="188" font-size="15" fill="#475569">付费用户总体满意度</text>
+    <text x="84" y="248" font-size="44" font-weight="700" fill="#0369A1">+2.80</text>
+    <path d="M296 234 l26 -22 m0 0 h-12 m12 0 v12" stroke="#0369A1" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="84" y="284" font-size="12" fill="#94A3B8">上线前后问卷对比</text>
+  </g>
+  <g>
+    <rect x="495" y="152" width="405" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="519" y="188" font-size="15" fill="#475569">AI 补课使用率</text>
+    <text x="519" y="248" font-size="44" font-weight="700" fill="#0369A1">+4.23%</text>
+    <path d="M731 234 l26 -22 m0 0 h-12 m12 0 v12" stroke="#0369A1" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="519" y="284" font-size="12" fill="#94A3B8">辅学功能采纳提升</text>
+  </g>
+  <g>
+    <rect x="60" y="322" width="405" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="84" y="358" font-size="15" fill="#475569">实际补课率</text>
+    <text x="84" y="418" font-size="44" font-weight="700" fill="#0369A1">+13.39%</text>
+    <path d="M312 404 l26 -22 m0 0 h-12 m12 0 v12" stroke="#0369A1" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="84" y="454" font-size="12" fill="#94A3B8">辅学模块行为转化</text>
+  </g>
+  <g>
+    <rect x="495" y="322" width="405" height="150" rx="10" fill="#0F172A"/>
+    <text x="519" y="358" font-size="15" fill="#CBD5E1">学习乐园 UV</text>
+    <text x="519" y="418" font-size="44" font-weight="700" fill="#FFFFFF">+45.72%</text>
+    <path d="M748 404 l26 -22 m0 0 h-12 m12 0 v12" stroke="#7DD3FC" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="519" y="454" font-size="12" fill="#94A3B8">新模块访问显著增长</text>
+  </g>
+
+  <text x="480" y="508" text-anchor="middle" font-size="13" fill="#64748B">辅学模块提升显著 · 设计价值可以被衡量</text>
+</svg>

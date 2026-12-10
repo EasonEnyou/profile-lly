@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <!-- 画布 -->
+  <rect width="960" height="540" fill="#EEF1F5"/>
+
+  <!-- 页眉 -->
+  <rect x="60" y="42" width="168" height="30" rx="15" fill="none" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="144" y="62" text-anchor="middle" font-size="13" fill="#0369A1" letter-spacing="1">跟单进程</text>
+  <text x="60" y="116" font-size="30" font-weight="700" fill="#0F172A">跟单详情 · 进程节点</text>
+  <text x="900" y="62" text-anchor="end" font-size="13" fill="#64748B">节点状态实时同步 · 异常标记</text>
+  <line x1="60" y1="134" x2="900" y2="134" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 手机框 -->
+  <rect x="345" y="150" width="270" height="372" rx="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <!-- 顶栏 -->
+  <path d="M367 186 l8 -6 v12 z" fill="#0F172A"/>
+  <text x="392" y="190" font-size="14" font-weight="600" fill="#0F172A">跟单详情</text>
+  <line x1="361" y1="204" x2="599" y2="204" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 客户卡 -->
+  <rect x="361" y="216" width="238" height="62" rx="8" fill="#F4F6F8"/>
+  <text x="377" y="242" font-size="15" font-weight="600" fill="#0F172A">张先生</text>
+  <rect x="516" y="228" width="52" height="22" rx="11" fill="#0369A1"/>
+  <text x="542" y="243" text-anchor="middle" font-size="11" fill="#FFFFFF">跟进中</text>
+  <text x="377" y="264" font-size="12" fill="#64748B">意向 · 全包装修 · 89㎡ 两居</text>
+
+  <!-- 时间线 -->
+  <!-- 连接线 -->
+  <line x1="381" y1="300" x2="381" y2="440" stroke="#CBD5E1" stroke-width="1.4"/>
+  <!-- 节点 1 已完成 -->
+  <circle cx="381" cy="300" r="9" fill="#0F172A"/>
+  <path d="M377 300 l3 3 5 -6" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="402" y="304" font-size="13" fill="#0F172A">客户分派</text>
+  <text x="583" y="304" text-anchor="end" font-size="11" fill="#94A3B8">已完成</text>
+  <!-- 节点 2 已完成 -->
+  <circle cx="381" cy="336" r="9" fill="#0F172A"/>
+  <path d="M377 336 l3 3 5 -6" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="402" y="340" font-size="13" fill="#0F172A">首呼沟通</text>
+  <text x="583" y="340" text-anchor="end" font-size="11" fill="#94A3B8">已完成</text>
+  <!-- 节点 3 进行中 -->
+  <circle cx="381" cy="372" r="10" fill="#0369A1" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="402" y="376" font-size="13" font-weight="600" fill="#0369A1">上门量房</text>
+  <text x="583" y="376" text-anchor="end" font-size="11" fill="#0369A1">进行中</text>
+  <!-- 节点 4 待处理 -->
+  <circle cx="381" cy="408" r="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="402" y="412" font-size="13" fill="#94A3B8">方案报价</text>
+  <text x="583" y="412" text-anchor="end" font-size="11" fill="#94A3B8">待处理</text>
+  <!-- 节点 5 待处理 -->
+  <circle cx="381" cy="444" r="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="402" y="448" font-size="13" fill="#94A3B8">签约合同</text>
+  <text x="583" y="448" text-anchor="end" font-size="11" fill="#94A3B8">待处理</text>
+
+  <!-- 底部主按钮 -->
+  <rect x="361" y="474" width="238" height="36" rx="18" fill="#0F172A"/>
+  <text x="480" y="497" text-anchor="middle" font-size="14" font-weight="600" fill="#FFFFFF">更新跟进</text>
+
+  <!-- 左侧标注 1 -->
+  <circle cx="90" cy="238" r="4" fill="#0369A1"/>
+  <text x="104" y="243" font-size="14" font-weight="600" fill="#0F172A">客户信息</text>
+  <text x="104" y="263" font-size="12" fill="#64748B">跟单状态与意向信息</text>
+  <text x="104" y="281" font-size="12" fill="#64748B">一屏可见</text>
+  <path d="M226 248 C 280 248 300 240 356 240" stroke="#94A3B8" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+
+  <!-- 左侧标注 2 -->
+  <circle cx="90" cy="368" r="4" fill="#0369A1"/>
+  <text x="104" y="373" font-size="14" font-weight="600" fill="#0F172A">跟进节点</text>
+  <text x="104" y="393" font-size="12" fill="#64748B">五阶段进度可视化</text>
+  <text x="104" y="411" font-size="12" fill="#64748B">异常自动标记</text>
+  <path d="M226 378 C 280 378 300 372 370 372" stroke="#94A3B8" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+
+  <!-- 右侧标注 -->
+  <circle cx="870" cy="360" r="4" fill="#0369A1"/>
+  <text x="856" y="365" text-anchor="end" font-size="14" font-weight="600" fill="#0F172A">动作内聚</text>
+  <text x="856" y="385" text-anchor="end" font-size="12" fill="#64748B">关键动作就近完成</text>
+  <text x="856" y="403" text-anchor="end" font-size="12" fill="#64748B">减少页面切换成本</text>
+  <path d="M734 370 C 700 370 660 376 620 380" stroke="#94A3B8" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+</svg>

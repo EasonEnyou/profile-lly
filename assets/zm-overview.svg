@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <rect width="960" height="540" fill="#EEF1F5"/>
+  <rect x="60" y="42" width="176" height="30" rx="15" fill="none" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="148" y="62" text-anchor="middle" font-size="13" fill="#0369A1" letter-spacing="1">掌门教育 · 掌门少儿</text>
+  <text x="60" y="116" font-size="30" font-weight="700" fill="#0F172A">学生端主页 2.0 · 项目概览</text>
+  <text x="900" y="62" text-anchor="end" font-size="13" fill="#64748B">4-10 岁 · 在线小班课</text>
+  <line x1="60" y1="134" x2="900" y2="134" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 左：项目背景 -->
+  <g>
+    <rect x="60" y="160" width="380" height="348" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="84" y="200" font-size="18" font-weight="600" fill="#0F172A">项目背景</text>
+    <g>
+      <circle cx="90" cy="240" r="4" fill="#0369A1"/>
+      <text x="104" y="245" font-size="13.5" fill="#475569">2.0 版本上线 · 提升功能覆盖</text>
+      <circle cx="90" cy="272" r="4" fill="#0369A1"/>
+      <text x="104" y="277" font-size="13.5" fill="#475569">儿童自主操作 · 体验关注度不足</text>
+      <circle cx="90" cy="304" r="4" fill="#0369A1"/>
+      <text x="104" y="309" font-size="13.5" fill="#475569">松鼠场景传递学习氛围</text>
+      <circle cx="90" cy="336" r="4" fill="#0369A1"/>
+      <text x="104" y="341" font-size="13.5" fill="#475569">改版主线：品牌 · 体验 · 转化</text>
+    </g>
+    <line x1="84" y1="368" x2="416" y2="368" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="84" y="398" font-size="12" fill="#64748B">主导各级协作设计，保证设计品质，</text>
+    <text x="84" y="420" font-size="12" fill="#64748B">确保世界观、设计及产品概念统一。</text>
+    <text x="84" y="486" font-size="11" fill="#94A3B8">角色：高级体验设计师 · 2021</text>
+  </g>
+
+  <!-- 右：三步路径 -->
+  <g>
+    <rect x="470" y="160" width="430" height="100" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="506" cy="210" r="14" fill="#0369A1"/>
+    <text x="506" y="215" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="534" y="200" font-size="15" font-weight="600" fill="#0F172A">设计走查 + 体验地图</text>
+    <text x="534" y="226" font-size="12.5" fill="#64748B">结构 · 框架 · 表现三层解构体验路径</text>
+  </g>
+  <path d="M685 264 v12 m0 0 l-5 -5 m5 5 l5 -5" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <rect x="470" y="284" width="430" height="100" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="506" cy="334" r="14" fill="#0369A1"/>
+    <text x="506" y="339" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="534" y="324" font-size="15" font-weight="600" fill="#0F172A">收敛 40+ 问题点</text>
+    <text x="534" y="350" font-size="12.5" fill="#64748B">结合业务诉求，确定三大优化方向</text>
+  </g>
+  <path d="M685 388 v12 m0 0 l-5 -5 m5 5 l5 -5" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <rect x="470" y="408" width="430" height="100" rx="10" fill="#0F172A"/>
+    <circle cx="506" cy="458" r="14" fill="#FFFFFF"/>
+    <text x="506" y="463" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">3</text>
+    <text x="534" y="448" font-size="15" font-weight="600" fill="#FFFFFF">上线验证 · 价值闭环</text>
+    <text x="534" y="474" font-size="12.5" fill="#CBD5E1">满意度问卷 + 前后一个月业务数据</text>
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <!-- 画布 -->
+  <rect width="960" height="540" fill="#EEF1F5"/>
+
+  <!-- 页眉：标签 + 标题 -->
+  <rect x="60" y="42" width="168" height="30" rx="15" fill="none" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="144" y="62" text-anchor="middle" font-size="13" fill="#0369A1" letter-spacing="1">百安居业务</text>
+  <text x="60" y="116" font-size="30" font-weight="700" fill="#0F172A">业务功能概览</text>
+  <text x="900" y="62" text-anchor="end" font-size="13" fill="#64748B">持续迭代 · 2024-2026</text>
+  <line x1="60" y1="134" x2="900" y2="134" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 四大业务域 2×2 -->
+  <!-- 卡 1：家装跟进 -->
+  <g>
+    <rect x="60" y="152" width="400" height="138" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="90" cy="190" r="6" fill="#0369A1"/>
+    <text x="108" y="196" font-size="19" font-weight="600" fill="#0F172A">家装跟进</text>
+    <text x="90" y="230" font-size="13.5" fill="#475569">客户分派 → 意向沟通 → 上门量房</text>
+    <text x="90" y="254" font-size="13.5" fill="#475569">方案报价 → 签约合同 · 全链路节点线上化</text>
+  </g>
+  <!-- 卡 2：零售跟进 -->
+  <g>
+    <rect x="500" y="152" width="400" height="138" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="530" cy="190" r="6" fill="#0369A1"/>
+    <text x="548" y="196" font-size="19" font-weight="600" fill="#0F172A">零售跟进</text>
+    <text x="530" y="230" font-size="13.5" fill="#475569">商品跟单与客户转化</text>
+    <text x="530" y="254" font-size="13.5" fill="#475569">服务信息统一维护 · 状态实时同步</text>
+  </g>
+  <!-- 卡 3：工程施工 -->
+  <g>
+    <rect x="60" y="310" width="400" height="138" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="90" cy="348" r="6" fill="#0369A1"/>
+    <text x="108" y="354" font-size="19" font-weight="600" fill="#0F172A">工程施工</text>
+    <text x="90" y="388" font-size="13.5" fill="#475569">派工排期 · 施工节点跟踪</text>
+    <text x="90" y="412" font-size="13.5" fill="#475569">异常跟进 · 回收流转全程可追踪</text>
+  </g>
+  <!-- 卡 4：售后维护 -->
+  <g>
+    <rect x="500" y="310" width="400" height="138" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="530" cy="348" r="6" fill="#0369A1"/>
+    <text x="548" y="354" font-size="19" font-weight="600" fill="#0F172A">售后维护</text>
+    <text x="530" y="388" font-size="13.5" fill="#475569">售后工单与回访跟进</text>
+    <text x="530" y="412" font-size="13.5" fill="#475569">服务记录线上留痕 · 定期沉淀总纲</text>
+  </g>
+
+  <!-- 底部支撑能力带 -->
+  <text x="60" y="490" font-size="14" font-weight="600" fill="#0F172A">支撑能力</text>
+  <g>
+    <rect x="150" y="468" width="386" height="42" rx="21" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.2"/>
+    <circle cx="176" cy="489" r="5" fill="#0369A1"/>
+    <text x="192" y="494" font-size="13.5" fill="#0F172A"><tspan font-weight="600">跟单助手</tspan>　企微会话 · 一键建群 · 待办审批 · 话术录音</text>
+  </g>
+  <g>
+    <rect x="556" y="468" width="344" height="42" rx="21" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.2"/>
+    <circle cx="582" cy="489" r="5" fill="#0369A1"/>
+    <text x="598" y="494" font-size="13.5" fill="#0F172A"><tspan font-weight="600">数据看板</tspan>　意向客户 · 销售额 · 签约转化率</text>
+  </g>
+</svg>

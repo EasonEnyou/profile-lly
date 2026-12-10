@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <rect width="960" height="540" fill="#EEF1F5"/>
+  <rect x="60" y="42" width="96" height="30" rx="15" fill="none" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="108" y="62" text-anchor="middle" font-size="13" fill="#0369A1" letter-spacing="1">设计策略</text>
+  <text x="60" y="116" font-size="30" font-weight="700" fill="#0F172A">三大优化方向</text>
+  <text x="900" y="62" text-anchor="end" font-size="13" fill="#64748B">结构 · 框架 · 表现 三层收敛</text>
+  <line x1="60" y1="134" x2="900" y2="134" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 三方向 -->
+  <g>
+    <rect x="60" y="160" width="258" height="268" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="94" cy="198" r="6" fill="#0369A1"/>
+    <text x="112" y="204" font-size="18" font-weight="600" fill="#0F172A">品牌塑造</text>
+    <g font-size="13.5" fill="#475569">
+      <circle cx="90" cy="244" r="3.5" fill="#0369A1"/>
+      <text x="102" y="249">「奇妙森林」世界观</text>
+      <circle cx="90" cy="276" r="3.5" fill="#0369A1"/>
+      <text x="102" y="281">场景化视觉语言</text>
+      <circle cx="90" cy="308" r="3.5" fill="#0369A1"/>
+      <text x="102" y="313">角色与氛围统一</text>
+    </g>
+    <rect x="84" y="336" width="210" height="64" rx="8" fill="#F4F6F8"/>
+    <circle cx="112" cy="368" r="13" fill="#BFD3E4"/>
+    <circle cx="134" cy="360" r="9" fill="#0369A1" opacity=".75"/>
+    <circle cx="150" cy="372" r="7" fill="#D9DEE6"/>
+    <text x="170" y="364" font-size="11.5" fill="#64748B">森林场景</text>
+    <text x="170" y="382" font-size="11.5" fill="#64748B">松鼠伙伴</text>
+  </g>
+  <g>
+    <rect x="351" y="160" width="258" height="268" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="385" cy="198" r="6" fill="#0369A1"/>
+    <text x="403" y="204" font-size="18" font-weight="600" fill="#0F172A">体验升级</text>
+    <g font-size="13.5" fill="#475569">
+      <circle cx="381" cy="244" r="3.5" fill="#0369A1"/>
+      <text x="393" y="249">教学节点行动点</text>
+      <circle cx="381" cy="276" r="3.5" fill="#0369A1"/>
+      <text x="393" y="281">信息重组降低负担</text>
+      <circle cx="381" cy="308" r="3.5" fill="#0369A1"/>
+      <text x="393" y="313">关键任务更聚焦</text>
+    </g>
+    <rect x="375" y="336" width="210" height="64" rx="8" fill="#F4F6F8"/>
+    <rect x="391" y="352" width="178" height="12" rx="6" fill="#BFD3E4"/>
+    <rect x="391" y="372" width="132" height="12" rx="6" fill="#D9DEE6"/>
+  </g>
+  <g>
+    <rect x="642" y="160" width="258" height="268" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="676" cy="198" r="6" fill="#0369A1"/>
+    <text x="694" y="204" font-size="18" font-weight="600" fill="#0F172A">产品转化</text>
+    <g font-size="13.5" fill="#475569">
+      <circle cx="672" cy="244" r="3.5" fill="#0369A1"/>
+      <text x="684" y="249">补课状态外化</text>
+      <circle cx="672" cy="276" r="3.5" fill="#0369A1"/>
+      <text x="684" y="281">学伴成长可见</text>
+      <circle cx="672" cy="308" r="3.5" fill="#0369A1"/>
+      <text x="684" y="313">转化入口前置</text>
+    </g>
+    <rect x="666" y="336" width="210" height="64" rx="8" fill="#F4F6F8"/>
+    <rect x="682" y="356" width="80" height="24" rx="12" fill="#0369A1"/>
+    <text x="722" y="373" text-anchor="middle" font-size="11.5" fill="#FFFFFF">去补课</text>
+    <rect x="774" y="356" width="80" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="814" y="373" text-anchor="middle" font-size="11.5" fill="#64748B">学伴领取</text>
+  </g>
+
+  <!-- 汇聚 -->
+  <path d="M189 432 C 189 452 300 452 340 458" stroke="#94A3B8" stroke-width="1.2" fill="none" stroke-dasharray="3 4"/>
+  <path d="M480 432 v26" stroke="#94A3B8" stroke-width="1.2" fill="none" stroke-dasharray="3 4"/>
+  <path d="M771 432 C 771 452 660 452 620 458" stroke="#94A3B8" stroke-width="1.2" fill="none" stroke-dasharray="3 4"/>
+  <rect x="60" y="464" width="840" height="46" rx="23" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="480" y="493" text-anchor="middle" font-size="14" fill="#0F172A">三方向协同推进，最终以<tspan font-weight="600">满意度 + 业务数据</tspan>完成价值验证闭环</text>
+</svg>

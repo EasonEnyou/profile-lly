@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <rect width="960" height="540" fill="#EEF1F5"/>
+  <rect x="60" y="42" width="96" height="30" rx="15" fill="none" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="108" y="62" text-anchor="middle" font-size="13" fill="#0369A1" letter-spacing="1">业务理解</text>
+  <text x="60" y="116" font-size="30" font-weight="700" fill="#0F172A">线索生命周期 · 全流程</text>
+  <text x="900" y="62" text-anchor="end" font-size="13" fill="#64748B">获客 → 管理 → 转化 → 回收</text>
+  <line x1="60" y1="134" x2="900" y2="134" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 四阶段 -->
+  <g>
+    <rect x="60" y="168" width="185" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="94" cy="204" r="12" fill="#0369A1"/>
+    <text x="94" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="152" y="210" text-anchor="middle" font-size="17" font-weight="600" fill="#0F172A">获客</text>
+    <text x="86" y="242" font-size="12.5" fill="#64748B">线索导入 · 渠道接入</text>
+    <text x="86" y="266" font-size="12.5" fill="#64748B">线索清洗与分配</text>
+  </g>
+  <path d="M252 228 h20 m-5 -5 l5 5 -5 5" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <rect x="278" y="168" width="185" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="312" cy="204" r="12" fill="#0369A1"/>
+    <text x="312" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="370" y="210" text-anchor="middle" font-size="17" font-weight="600" fill="#0F172A">管理</text>
+    <text x="304" y="242" font-size="12.5" fill="#64748B">线索池 · 公海流转</text>
+    <text x="304" y="266" font-size="12.5" fill="#64748B">跟进记录沉淀</text>
+  </g>
+  <path d="M470 228 h20 m-5 -5 l5 5 -5 5" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <rect x="496" y="168" width="185" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="530" cy="204" r="12" fill="#0369A1"/>
+    <text x="530" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="588" y="210" text-anchor="middle" font-size="17" font-weight="600" fill="#0F172A">转化</text>
+    <text x="522" y="242" font-size="12.5" fill="#64748B">商机推进 · 方案报价</text>
+    <text x="522" y="266" font-size="12.5" fill="#64748B">销售协同跟进</text>
+  </g>
+  <path d="M688 228 h20 m-5 -5 l5 5 -5 5" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <rect x="714" y="168" width="185" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="748" cy="204" r="12" fill="#0369A1"/>
+    <text x="748" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">4</text>
+    <text x="806" y="210" text-anchor="middle" font-size="17" font-weight="600" fill="#0F172A">回收</text>
+    <text x="740" y="242" font-size="12.5" fill="#64748B">线索流失预警</text>
+    <text x="740" y="266" font-size="12.5" fill="#64748B">重新激活循环</text>
+  </g>
+
+  <text x="480" y="330" text-anchor="middle" font-size="13" fill="#64748B">围绕线索全生命周期设计线上化管理动线</text>
+
+  <!-- 客户痛点 -->
+  <rect x="60" y="360" width="840" height="110" rx="10" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <text x="86" y="396" font-size="15" font-weight="600" fill="#0F172A">客户痛点</text>
+  <g font-size="13" fill="#475569">
+    <rect x="86" y="412" width="140" height="32" rx="16" fill="#FFFFFF"/>
+    <text x="156" y="433" text-anchor="middle">线索筛选困难</text>
+    <rect x="242" y="412" width="156" height="32" rx="16" fill="#FFFFFF"/>
+    <text x="320" y="433" text-anchor="middle">线索过时未跟进</text>
+    <rect x="414" y="412" width="140" height="32" rx="16" fill="#FFFFFF"/>
+    <text x="484" y="433" text-anchor="middle">流转记录缺失</text>
+  </g>
+  <text x="874" y="424" text-anchor="end" font-size="12.5" fill="#64748B">线下表格管理 · 信息分散</text>
+  <text x="874" y="446" text-anchor="end" font-size="12.5" fill="#64748B">线索价值无法沉淀</text>
+</svg>

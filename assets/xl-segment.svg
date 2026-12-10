@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <rect width="960" height="540" fill="#EEF1F5"/>
+  <rect x="60" y="42" width="96" height="30" rx="15" fill="none" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="108" y="62" text-anchor="middle" font-size="13" fill="#0369A1" letter-spacing="1">用户分层</text>
+  <text x="60" y="116" font-size="30" font-weight="700" fill="#0F172A">双角色策略 · AB 实验验证</text>
+  <text x="900" y="62" text-anchor="end" font-size="13" fill="#64748B">试听提醒 AB 实验</text>
+  <line x1="60" y1="134" x2="900" y2="134" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 双角色 -->
+  <g>
+    <rect x="60" y="152" width="405" height="164" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="94" cy="190" r="6" fill="#0369A1"/>
+    <text x="112" y="196" font-size="18" font-weight="600" fill="#0F172A">家长 · 决策者</text>
+    <text x="84" y="232" font-size="13.5" fill="#475569">课程信息与价值外化，帮助快速判断</text>
+    <text x="84" y="260" font-size="13.5" fill="#475569">试听提醒按节点触达，推动付费决策</text>
+    <rect x="84" y="280" width="96" height="24" rx="12" fill="#F4F6F8"/>
+    <text x="132" y="297" text-anchor="middle" font-size="11.5" fill="#64748B">关注效果</text>
+    <rect x="192" y="280" width="96" height="24" rx="12" fill="#F4F6F8"/>
+    <text x="240" y="297" text-anchor="middle" font-size="11.5" fill="#64748B">关注性价比</text>
+  </g>
+  <g>
+    <rect x="495" y="152" width="405" height="164" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="529" cy="190" r="6" fill="#0369A1"/>
+    <text x="547" y="196" font-size="18" font-weight="600" fill="#0F172A">孩子 · 使用者</text>
+    <text x="519" y="232" font-size="13.5" fill="#475569">任务趣味与即时反馈，维持学习动机</text>
+    <text x="519" y="260" font-size="13.5" fill="#475569">能量果激励驱动，形成使用习惯</text>
+    <rect x="519" y="280" width="96" height="24" rx="12" fill="#F4F6F8"/>
+    <text x="567" y="297" text-anchor="middle" font-size="11.5" fill="#64748B">好玩有趣</text>
+    <rect x="627" y="280" width="96" height="24" rx="12" fill="#F4F6F8"/>
+    <text x="675" y="297" text-anchor="middle" font-size="11.5" fill="#64748B">被看见 · 被奖励</text>
+  </g>
+
+  <!-- AB 实验数据 -->
+  <g>
+    <rect x="60" y="348" width="405" height="152" rx="10" fill="#0F172A"/>
+    <text x="84" y="384" font-size="14" fill="#CBD5E1">人均完课</text>
+    <text x="84" y="442" font-size="46" font-weight="700" fill="#FFFFFF">+6.4%</text>
+    <path d="M300 430 l26 -22 m0 0 h-12 m12 0 v12" stroke="#7DD3FC" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="84" y="478" font-size="12" fill="#94A3B8">AB 实验组 · 试听提醒策略</text>
+  </g>
+  <g>
+    <rect x="495" y="348" width="405" height="152" rx="10" fill="#0F172A"/>
+    <text x="519" y="384" font-size="14" fill="#CBD5E1">日均使用时长</text>
+    <text x="519" y="442" font-size="46" font-weight="700" fill="#FFFFFF">+10.5%</text>
+    <path d="M735 430 l26 -22 m0 0 h-12 m12 0 v12" stroke="#7DD3FC" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="519" y="478" font-size="12" fill="#94A3B8">AB 实验组 vs 对照组</text>
+  </g>
+</svg>

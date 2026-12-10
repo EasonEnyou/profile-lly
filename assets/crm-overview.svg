@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <rect width="960" height="540" fill="#EEF1F5"/>
+  <rect x="60" y="42" width="196" height="30" rx="15" fill="none" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="158" y="62" text-anchor="middle" font-size="13" fill="#0369A1" letter-spacing="1">XTransfer · 安信成 CRM</text>
+  <text x="60" y="116" font-size="30" font-weight="700" fill="#0F172A">项目简介 · 业务与职责</text>
+  <text x="900" y="62" text-anchor="end" font-size="13" fill="#64748B">B 端 · 外贸客户管理平台</text>
+  <line x1="60" y1="134" x2="900" y2="134" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 左：业务背景 -->
+  <g>
+    <rect x="60" y="160" width="380" height="230" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="84" y="200" font-size="18" font-weight="600" fill="#0F172A">业务背景</text>
+    <g>
+      <circle cx="90" cy="240" r="4" fill="#0369A1"/>
+      <text x="104" y="245" font-size="13.5" fill="#475569">一站式外贸跨境金融与风控服务</text>
+      <circle cx="90" cy="272" r="4" fill="#0369A1"/>
+      <text x="104" y="277" font-size="13.5" fill="#475569">安信成 CRM · 客户管理平台</text>
+      <circle cx="90" cy="304" r="4" fill="#0369A1"/>
+      <text x="104" y="309" font-size="13.5" fill="#475569">服务中小微外贸企业</text>
+      <circle cx="90" cy="336" r="4" fill="#0369A1"/>
+      <text x="104" y="341" font-size="13.5" fill="#475569">从线索获客到客户全程管理</text>
+    </g>
+    <text x="84" y="374" font-size="11" fill="#94A3B8">角色：高级交互设计师 · 2021-2023</text>
+  </g>
+
+  <!-- 右：两个痛点大数字 -->
+  <g>
+    <rect x="470" y="160" width="200" height="230" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="494" y="196" font-size="14" fill="#475569">寻找线索时间</text>
+    <text x="494" y="264" font-size="44" font-weight="700" fill="#0F172A">3/8</text>
+    <text x="494" y="298" font-size="12.5" fill="#64748B">客户每天约 3/8 的</text>
+    <text x="494" y="318" font-size="12.5" fill="#64748B">工作时间用于找线索</text>
+  </g>
+  <g>
+    <rect x="700" y="160" width="200" height="230" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="724" y="196" font-size="14" fill="#475569">线索过时无效</text>
+    <text x="724" y="264" font-size="44" font-weight="700" fill="#0F172A">80%</text>
+    <text x="724" y="298" font-size="12.5" fill="#64748B">大量线索过时或</text>
+    <text x="724" y="318" font-size="12.5" fill="#64748B">未被有效跟进</text>
+  </g>
+
+  <!-- 底部职责带 -->
+  <rect x="60" y="420" width="840" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="86" y="452" font-size="14" font-weight="600" fill="#0F172A">我的职责</text>
+  <g font-size="13" fill="#0F172A">
+    <rect x="86" y="466" width="104" height="32" rx="16" fill="#F4F6F8"/>
+    <text x="138" y="487" text-anchor="middle">竞品体验</text>
+    <rect x="206" y="466" width="130" height="32" rx="16" fill="#F4F6F8"/>
+    <text x="271" y="487" text-anchor="middle">生命周期梳理</text>
+    <rect x="352" y="466" width="150" height="32" rx="16" fill="#F4F6F8"/>
+    <text x="427" y="487" text-anchor="middle">MVP 两阶段规划</text>
+    <rect x="518" y="466" width="130" height="32" rx="16" fill="#F4F6F8"/>
+    <text x="583" y="487" text-anchor="middle">设计落地与迭代</text>
+  </g>
+  <text x="874" y="487" text-anchor="end" font-size="12" fill="#94A3B8">设计驱动 · 数据可依</text>
+</svg>
