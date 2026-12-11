@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
-  <rect width="960" height="540" fill="#EEF1F5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 32 860 500" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <rect x="50" y="32" width="860" height="500" fill="#EEF1F5"/>
   <rect x="60" y="42" width="96" height="30" rx="15" fill="none" stroke="#0369A1" stroke-width="1.2"/>
   <text x="108" y="62" text-anchor="middle" font-size="13" fill="#0369A1" letter-spacing="1">数据反馈</text>
   <text x="60" y="116" font-size="30" font-weight="700" fill="#0F172A">上线前后 · 关键指标对比</text>

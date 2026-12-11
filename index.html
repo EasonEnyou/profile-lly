@@ -11,6 +11,7 @@
 <!-- 字体样式表非阻塞：media=print 时不阻塞首屏渲染，加载完成后切换回 all -->
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" href="assets/avatar-transparent-v2.webp" fetchpriority="high">
 <script>
 /* 首屏主题预置：渲染前按持久化值写入，避免暗色用户刷新时先闪白再变暗 */
 try{ if(localStorage.getItem('enh-theme')==='dark') document.documentElement.setAttribute('data-theme','dark'); }catch(e){}
@@ -73,11 +74,9 @@ header{box-shadow:var(--header-shadow);background:var(--color-surface-glass);bac
 header.nav-hidden{transform:translateY(-100%)}
 @media (prefers-reduced-motion:reduce){header{transition:none}}
 /* 滚动进度条：贴在导航底边，随页面滚动填充 */
-.scroll-progress{position:fixed;left:0;top:88px;height:2px;width:100%;background:var(--color-accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;z-index:60;transition:top .32s cubic-bezier(.22,1,.36,1)}
+.scroll-progress{position:fixed;left:0;top:var(--header-h);height:2px;width:100%;background:var(--color-accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;z-index:60;transition:top .32s cubic-bezier(.22,1,.36,1)}
 /* 独立固定：导航显示时贴导航底边，导航收起时停靠视口顶部（始终保留进度条） */
 header.nav-hidden + .scroll-progress{top:0}
-@media(max-width:900px){.scroll-progress{top:76px}}
-@media(max-width:600px){.scroll-progress{top:calc(46px + 2*var(--page-pad))}}
 @media (prefers-reduced-motion:reduce){.scroll-progress{transition:none}}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{
@@ -321,7 +320,7 @@ dialog.case-detail[open]{animation:caseIn .22s ease-out}
 .case-dot[aria-pressed="true"]::before{background:var(--color-primary)}
 .case-dot:active::before{background:var(--color-accent-strong)}
 .case-dot:focus-visible::before{background:var(--color-accent)}
-.case-media figcaption{font-size:var(--fs-xs);color:var(--color-muted-foreground);padding:10px 14px;background:var(--color-card);border-top:1px solid var(--color-divider-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case-media figcaption{font-size:var(--fs-xs);color:var(--color-muted-foreground);padding:10px 14px;background:var(--color-card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .case-info h4{font-size:var(--fs-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-muted-foreground);margin:0 0 10px}
 .case-info .lead{font-size:var(--fs-lg);line-height:var(--lh-normal);color:var(--color-primary);margin:0 0 24px;font-weight:500}
 
@@ -559,7 +558,9 @@ footer{padding:36px 0;text-align:center;font-size:var(--fs-sm);color:var(--color
   .nav-links a{display:block;padding:16px 0;font-size:var(--fs-body)}
   .nav-links a::after{display:none}
   section{padding:56px 0}
-  .hero-grid{grid-template-columns:minmax(0,1fr) var(--avatar-size);column-gap:16px;row-gap:0}
+  .hero-grid{grid-template-columns:1fr;row-gap:24px}
+  .hero-head,.avatar,.hero-body{grid-column:1;grid-row:auto}
+  .avatar{width:var(--avatar-size);margin:0 auto;justify-self:center}
   .hero h1{font-size:38px}
   .works{grid-template-columns:1fr}
   .hero-actions .btn{padding:0 20px;font-size:var(--fs-base)}
@@ -724,7 +725,7 @@ html.js-atmosphere .reveal.is-visible{opacity:1;transform:none}
 #works .case-dot[aria-pressed="true"]::before{background:var(--ink)}
 #works .case-dot:active::before{background:var(--color-accent-strong)}
 #works .case-dot:focus-visible::before{background:var(--accent)}
-#works .case-media figcaption{font-size:var(--fs-xs);color:var(--text);padding:10px 14px;background:var(--white);border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#works .case-media figcaption{font-size:var(--fs-xs);color:var(--text);padding:10px 14px;background:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #works .case-info h4{font-size:var(--fs-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin:0 0 10px}
 #works .case-info .lead{font-size:var(--fs-lg);line-height:var(--lh-normal);color:var(--ink);margin:0 0 var(--sp-5);font-weight:500}
 #works .case-decision{margin:0 0 var(--sp-5);padding:14px var(--sp-3);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-md)}
@@ -808,7 +809,7 @@ html.js-atmosphere .reveal.is-visible{opacity:1;transform:none}
   --ls-tight:-0.04em;--ls-snug:-0.02em;--ls-normal:0;--ls-wide:0.12em;
   --radius-sm:10px;--radius-md:16px;--radius-card:24px;--radius-sheet:20px;--radius-pill:100px;
   --sp-1:8px;--sp-2:12px;--sp-3:16px;--sp-4:20px;--sp-5:24px;--sp-6:32px;--sp-7:40px;--sp-8:48px;
-  --section-y:112px;--header-h:88px;--motion:.18s ease;
+  --section-y:112px;--header-h:86px;--motion:.18s ease;
   /* 颜色令牌补充（批次2）：值取自原硬编码，替换后视觉零变化 */
   --color-surface-hover:#F5F7FA; /* 雾面浅底：按钮/标签/关闭 hover 及默认浅底共用 */
   --color-ink-hover:#1b2431;     /* 深色按钮 hover */
@@ -844,7 +845,7 @@ header.scrolled .brand-avatar{width:38px;height:38px;margin-right:12px}
     height:100vh;height:100dvh;
     display:flex;flex-direction:column;justify-content:flex-start;
     gap:0;width:80vw;max-width:360px;
-    margin:0;padding:88px var(--page-pad) var(--page-pad);
+    margin:0;padding:var(--header-h) var(--page-pad) var(--page-pad);
     background:var(--color-card);border:0;
     box-shadow:-12px 0 32px rgba(15,23,42,.16);
     transform:translateX(102%);visibility:hidden;
@@ -970,15 +971,12 @@ section{padding:var(--section-y) 0;scroll-margin-top:var(--header-h)}
 footer{padding:44px 0 32px;font-size:var(--fs-base);border-top:1px solid var(--color-divider)}
 /* 响应式：保留移动端紧凑节奏 */
 @media(max-width:900px){
-  .nav{height:76px}
   section{padding:80px 0}
   .hero{padding:80px 0 72px}
   .v2{gap:36px}
   .about-grid{gap:40px}
 }
 @media(max-width:600px){
-  /* 导航加高：汉堡 46px，上下边距=右边距(clamp 24px/30px) */
-  .nav{height:calc(46px + 2*var(--page-pad))}
   section,#works{padding:56px 0}
   .hero{padding:56px 0 68px}
   .hero h1{font-size:clamp(38px,9.6vw,58px)}
@@ -1061,7 +1059,7 @@ footer{padding:44px 0 32px;font-size:var(--fs-base);border-top:1px solid var(--c
 
 /* ---- 样式 2：极细网格底纹 + 区块数字水印 ---- */
 body{
-  --grid-line-top:77px; /* 与导航底边对齐，使首条横线与导航分隔线重合 */
+  --grid-line-top:var(--header-h); /* 与导航底边对齐，使首条横线与导航分隔线重合 */
   background-color:var(--color-background);
   /* 渐隐网格：首屏可见，向下淡出至纯背景色，正文区无网格干扰 */
   background-image:linear-gradient(to bottom,transparent 0,var(--color-background) 900px),
@@ -1450,7 +1448,7 @@ dialog.case-detail::backdrop{display:none}
       </div>
       <figure class="avatar">
         <div class="avatar-inner">
-          <img src="assets/avatar-transparent-v2.png" alt="刘洋的头像：戴眼镜、穿绿色毛衣的 3D 卡通形象">
+          <img src="assets/avatar-transparent-v2.webp" alt="刘洋的头像：戴眼镜、穿绿色毛衣的 3D 卡通形象" fetchpriority="high" decoding="async">
         </div>
         <a class="hero-badge" href="#works" aria-label="向下查看精选作品">
           <img src="assets/badge-my-projects-v2.png" alt="" aria-hidden="true">
@@ -1642,7 +1640,7 @@ dialog.case-detail::backdrop{display:none}
         <!-- ===== 案例 01：家装跟单系统 ===== -->
         <a class="card" href="#case-1" data-cat="b" aria-haspopup="dialog" aria-controls="case-1" aria-label="查看案例：家装跟单系统 · 全链路设计">
           <div class="card-visual">
-            <img src="assets/ui-thumb-jz-detail.png" width="1600" height="900" alt="家装跟单系统：5 个阶段，一套语言" loading="lazy">
+            <img src="assets/ui-thumb-jz-detail.webp" width="1600" height="900" alt="家装跟单系统：5 个阶段，一套语言" loading="lazy" decoding="async">
           </div>
           <div class="card-meta">
             <div class="card-text"><span class="idx">/ 01</span><h3>家装跟单系统 · 全链路设计</h3><p>百安居业务的移动端跟单系统，覆盖 5 个跟单阶段与 10 大业务模块，配套协同工具与数据看板。</p></div>
@@ -1665,16 +1663,16 @@ dialog.case-detail::backdrop{display:none}
                 <div class="case-gallery" data-gallery>
                   <div class="case-slides">
                     <div class="case-slide" data-caption="业务功能概览">
-                      <img src="assets/jz-overview-baj.svg" width="960" height="540" alt="家装跟单系统业务功能概览：四大业务域与跟单助手、数据看板支撑能力">
+                      <img src="assets/jz-overview-baj.svg" width="860" height="500" alt="家装跟单系统业务功能概览：四大业务域与跟单助手、数据看板支撑能力">
                     </div>
                     <div class="case-slide" data-caption="全流程 · 五阶段链路">
-                      <img src="assets/jz-flow-baj.svg" width="960" height="540" alt="家装跟单全流程：客户分派、意向沟通、上门量房、方案报价、签约合同五阶段与异常兜底通道">
+                      <img src="assets/jz-flow-baj.svg" width="860" height="500" alt="家装跟单全流程：客户分派、意向沟通、上门量房、方案报价、签约合同五阶段与异常兜底通道">
                     </div>
                     <div class="case-slide" data-caption="跟单详情 · 进程节点">
-                      <img src="assets/jz-process.svg" width="960" height="540" alt="跟单详情界面示意：客户信息、五阶段跟进节点与状态">
+                      <img src="assets/jz-process.svg" width="860" height="500" alt="跟单详情界面示意：客户信息、五阶段跟进节点与状态">
                     </div>
                     <div class="case-slide" data-caption="数据看板 · 核心指标">
-                      <img src="assets/jz-dashboard.svg" width="960" height="540" alt="跟单数据看板示意：意向客户、销售额、签约转化率与门店签约对比">
+                      <img src="assets/jz-dashboard.svg" width="860" height="500" alt="跟单数据看板示意：意向客户、销售额、签约转化率与门店签约对比">
                     </div>
                   </div>
                   <span class="sr-only" data-gallery-live aria-live="polite"></span>
@@ -1717,7 +1715,7 @@ dialog.case-detail::backdrop{display:none}
         <!-- ===== 案例 02：小狸启蒙 ===== -->
         <a class="card" href="#case-2" data-cat="c" aria-haspopup="dialog" aria-controls="case-2" aria-label="查看案例：小狸启蒙 APP · 0-1 设计">
           <div class="card-visual">
-            <img src="assets/ui-thumb-xl-detail.png" width="1600" height="900" alt="小狸启蒙：家长付钱、孩子上课，两套界面" loading="lazy">
+            <img src="assets/ui-thumb-xl-detail.webp" width="1600" height="900" alt="小狸启蒙：家长付钱、孩子上课，两套界面" loading="lazy" decoding="async">
           </div>
           <div class="card-meta">
             <div class="card-text"><span class="idx">/ 02</span><h3>小狸启蒙 APP · 0-1 设计</h3><p>面向 3-8 岁儿童的启蒙教育产品。从 AARRR 业务拆解到产品框架搭建，0-1 完成整款 APP 设计，并以数据验证每一轮迭代。</p></div>
@@ -1740,16 +1738,16 @@ dialog.case-detail::backdrop{display:none}
                 <div class="case-gallery" data-gallery>
                   <div class="case-slides">
                     <div class="case-slide" data-caption="项目简介 · 产品定位与工作职责">
-                      <img src="assets/xl-overview.svg" width="960" height="540" alt="小狸启蒙项目简介：产品定位、课程特点与工作职责">
+                      <img src="assets/xl-overview.svg" width="860" height="500" alt="小狸启蒙项目简介：产品定位、课程特点与工作职责">
                     </div>
                     <div class="case-slide" data-caption="产品框架 · 四大页面结构">
-                      <img src="assets/xl-framework.svg" width="960" height="540" alt="小狸启蒙产品框架：首页、学习、拓展、我的四大页面结构">
+                      <img src="assets/xl-framework.svg" width="860" height="500" alt="小狸启蒙产品框架：首页、学习、拓展、我的四大页面结构">
                     </div>
                     <div class="case-slide" data-caption="用户分层 · AB 实验数据">
-                      <img src="assets/xl-segment.svg" width="960" height="540" alt="家长与孩子双角色设计策略与 AB 实验数据：人均完课 +6.4%、日均时长 +10.5%">
+                      <img src="assets/xl-segment.svg" width="860" height="500" alt="家长与孩子双角色设计策略与 AB 实验数据：人均完课 +6.4%、日均时长 +10.5%">
                     </div>
                     <div class="case-slide" data-caption="任务中心 · 能量果激励闭环">
-                      <img src="assets/xl-energy.svg" width="960" height="540" alt="任务中心设计：能量果激励闭环串联学习任务与学伴商城">
+                      <img src="assets/xl-energy.svg" width="860" height="500" alt="任务中心设计：能量果激励闭环串联学习任务与学伴商城">
                     </div>
                   </div>
                   <span class="sr-only" data-gallery-live aria-live="polite"></span>
@@ -1793,7 +1791,7 @@ dialog.case-detail::backdrop{display:none}
         <!-- ===== 案例 03：掌门少儿 ===== -->
         <a class="card" href="#case-3" data-cat="c" aria-haspopup="dialog" aria-controls="case-3" aria-label="查看案例：掌门少儿学生端 · 主页 2.0">
           <div class="card-visual">
-            <img src="assets/ui-thumb-zm-detail.png" width="1600" height="900" alt="掌门少儿主页 2.0：致命问题都堆在主页" loading="lazy">
+            <img src="assets/ui-thumb-zm-detail.webp" width="1600" height="900" alt="掌门少儿主页 2.0：致命问题都堆在主页" loading="lazy" decoding="async">
           </div>
           <div class="card-meta">
             <div class="card-text"><span class="idx">/ 03</span><h3>掌门少儿学生端 · 主页 2.0</h3><p>4-10 岁在线小班课平台的主页升级。以品牌、体验、转化三条主线推进改版，并用满意度问卷与业务数据完成价值验证闭环。</p></div>
@@ -1816,16 +1814,16 @@ dialog.case-detail::backdrop{display:none}
                 <div class="case-gallery" data-gallery>
                   <div class="case-slides">
                     <div class="case-slide" data-caption="项目简介 · 2.0 主页概览">
-                      <img src="assets/zm-overview.svg" width="960" height="540" alt="掌门少儿学生端主页升级项目简介">
+                      <img src="assets/zm-overview.svg" width="860" height="500" alt="掌门少儿学生端主页升级项目简介">
                     </div>
                     <div class="case-slide" data-caption="设计策略 · 三大优化方向">
-                      <img src="assets/zm-strategy.svg" width="960" height="540" alt="品牌塑造、体验升级、产品转化三大优化方向与对应设计策略">
+                      <img src="assets/zm-strategy.svg" width="860" height="500" alt="品牌塑造、体验升级、产品转化三大优化方向与对应设计策略">
                     </div>
                     <div class="case-slide" data-caption="设计方案 · 新页面框架">
-                      <img src="assets/zm-design.svg" width="960" height="540" alt="2.0 新主页框架：奇妙森林世界观、教学节点行动点与状态外化">
+                      <img src="assets/zm-design.svg" width="860" height="500" alt="2.0 新主页框架：奇妙森林世界观、教学节点行动点与状态外化">
                     </div>
                     <div class="case-slide" data-caption="数据反馈 · 上线前后对比">
-                      <img src="assets/zm-data.svg" width="960" height="540" alt="上线前后数据对比：满意度 +2.80、AI 补课 +4.23%、实际补课 +13.39%、学习乐园 UV +45.72%">
+                      <img src="assets/zm-data.svg" width="860" height="500" alt="上线前后数据对比：满意度 +2.80、AI 补课 +4.23%、实际补课 +13.39%、学习乐园 UV +45.72%">
                     </div>
                   </div>
                   <span class="sr-only" data-gallery-live aria-live="polite"></span>
@@ -1869,7 +1867,7 @@ dialog.case-detail::backdrop{display:none}
         <!-- ===== 案例 04：安信成 CRM ===== -->
         <a class="card" href="#case-4" data-cat="b" aria-haspopup="dialog" aria-controls="case-4" aria-label="查看案例：安信成 CRM 线索管理线上化">
           <div class="card-visual">
-            <img src="assets/ui-thumb-crm-detail-bright.png" width="1600" height="900" alt="安信成 CRM：线索没存干净，谈获客是空的" loading="lazy">
+            <img src="assets/ui-thumb-crm-detail-bright.webp" width="1600" height="900" alt="安信成 CRM：线索没存干净，谈获客是空的" loading="lazy" decoding="async">
           </div>
           <div class="card-meta">
             <div class="card-text"><span class="idx">/ 04</span><h3>安信成 CRM · 线索管理线上化</h3><p>XTransfer 客户管理平台从零搭建线索管理能力：把外贸线索从线下搬到线上，并衍生出可商业化的智能获客工具。</p></div>
@@ -1892,16 +1890,16 @@ dialog.case-detail::backdrop{display:none}
                 <div class="case-gallery" data-gallery>
                   <div class="case-slides">
                     <div class="case-slide" data-caption="项目简介 · 业务与职责">
-                      <img src="assets/crm-overview.svg" width="960" height="540" alt="安信成 CRM 项目简介与业务背景">
+                      <img src="assets/crm-overview.svg" width="860" height="500" alt="安信成 CRM 项目简介与业务背景">
                     </div>
                     <div class="case-slide" data-caption="业务理解 · 线索生命周期">
-                      <img src="assets/crm-pain.svg" width="960" height="540" alt="外贸线索生命周期：获客、管理、转化、回收与客户痛点">
+                      <img src="assets/crm-pain.svg" width="860" height="500" alt="外贸线索生命周期：获客、管理、转化、回收与客户痛点">
                     </div>
                     <div class="case-slide" data-caption="设计目标 · 两阶段规划">
-                      <img src="assets/crm-mvp.svg" width="960" height="540" alt="两阶段迭代规划：线索池基础能力与加速转化系统能力">
+                      <img src="assets/crm-mvp.svg" width="860" height="500" alt="两阶段迭代规划：线索池基础能力与加速转化系统能力">
                     </div>
                     <div class="case-slide" data-caption="线索挖掘 · AI 工具箱">
-                      <img src="assets/crm-toolbox.svg" width="960" height="540" alt="线索挖掘获客工具：Google 搜索、社媒、LBS 地图到任务卡片与一键转线索">
+                      <img src="assets/crm-toolbox.svg" width="860" height="500" alt="线索挖掘获客工具：Google 搜索、社媒、LBS 地图到任务卡片与一键转线索">
                     </div>
                   </div>
                   <span class="sr-only" data-gallery-live aria-live="polite"></span>
@@ -1994,6 +1992,35 @@ dialog.case-detail::backdrop{display:none}
 
 <script>
 (function(){
+  /* 统一滚动锁：任意弹框/抽屉打开时同时锁 html/body，用 fixed + top 抵消触屏穿透；关闭后恢复原滚动位置 */
+  var lockState={active:false,scrollY:0};
+  window.__scrollLock=function(lock){
+    lock=!!lock;
+    if(lock===lockState.active) return;
+    if(lock){
+      lockState.scrollY=window.scrollY||document.documentElement.scrollTop||0;
+      document.body.style.position='fixed';
+      document.body.style.top=(-lockState.scrollY)+'px';
+      document.body.style.left='0';
+      document.body.style.right='0';
+      document.body.style.width='100%';
+      document.body.style.overflow='hidden';
+      document.documentElement.style.overflow='hidden';
+      document.documentElement.style.overscrollBehavior='contain';
+    }else{
+      document.body.style.position='';
+      document.body.style.top='';
+      document.body.style.left='';
+      document.body.style.right='';
+      document.body.style.width='';
+      document.body.style.overflow='';
+      document.documentElement.style.overflow='';
+      document.documentElement.style.overscrollBehavior='';
+      window.scrollTo({top:lockState.scrollY,behavior:'instant'});
+      lockState.scrollY=0;
+    }
+    lockState.active=lock;
+  };
   var toggle=document.querySelector('.nav-toggle');
   var menu=document.getElementById('site-nav');
   var header=document.querySelector('header');
@@ -2013,7 +2040,7 @@ dialog.case-detail::backdrop{display:none}
     document.body.classList.toggle('nav-drawer-open',open);
     toggle.setAttribute('aria-expanded',open?'true':'false');
     toggle.setAttribute('aria-label',open?'关闭导航菜单':'打开导航菜单');
-    document.body.style.overflow=open?'hidden':'';
+    window.__scrollLock(open);
   }
   toggle.addEventListener('click',function(){
     setOpen(toggle.getAttribute('aria-expanded')!=='true');
@@ -2166,7 +2193,7 @@ dialog.case-detail::backdrop{display:none}
   function syncLock(){
     /* 单一事实来源：任意案例弹框或移动菜单打开时锁滚动 */
     var lock=anyDialogOpen() || (menu && menu.classList.contains('is-open'));
-    document.body.style.overflow=lock?'hidden':'';
+    window.__scrollLock(lock);
   }
   /* 滚动退出态复位：移除 CTA 隐藏类并清掉防抖计时器，避免下次打开残留隐藏态 */
   function resetCtaHide(dlg){
@@ -2182,6 +2209,7 @@ dialog.case-detail::backdrop{display:none}
     resetGalleryIn(dlg);
     resetCtaHide(dlg);
     dlg.scrollTop=0;
+    window.__scrollLock(true);
     if(typeof dlg.showModal==='function') dlg.showModal();
     /* 鼠标/触摸打开：焦点落在弹窗本身而非 ×，避免默认态出现蓝色焦点描边；键盘打开保留 × 焦点 */
     if(evt && evt.detail>0){ dlg.tabIndex=-1; dlg.focus(); }
@@ -2275,7 +2303,7 @@ dialog.case-detail::backdrop{display:none}
     /* 图集高度跟随当前图片：横图矮、竖图高，切换时平滑过渡 */
     function syncHeight(){
       var s=slides[current];
-      var h=s?s.offsetHeight:0;
+      var h=s?s.getBoundingClientRect().height:0;
       if(h>0) gallery.style.height=h+'px'; /* 隐藏态读数为 0 时跳过，避免写入 0px */
     }
     slides.forEach(function(sl){
@@ -2441,13 +2469,11 @@ dialog.case-detail::backdrop{display:none}
   var dlg=document.getElementById('wechat-dialog');
   var trigger=document.querySelector('.contact-method[data-wechat]');
   if(!dlg||!trigger)return;
-  var savedScrollY=0;
-  function lock(){ document.body.style.overflow=dlg.open?'hidden':''; }
+  function lock(){ window.__scrollLock(!!dlg.open); }
   function focusNoScroll(el){ try{ el.focus({preventScroll:true}); }catch(_){ el.focus(); } }
-  function restoreScroll(){ window.scrollTo({top:savedScrollY,behavior:'instant'}); }
   trigger.addEventListener('click',function(e){
     /* 弹窗位于【联系我】内，聚焦会带动页面滚动；打开前后锁定当前滚动位置 */
-    savedScrollY=window.scrollY;
+    window.__scrollLock(true);
     /* 每次重新打开时，复制按钮恢复到默认的「复制微信号」状态 */
     var btn=dlg.querySelector('.wx-copy');
     if(btn){
@@ -2457,7 +2483,6 @@ dialog.case-detail::backdrop{display:none}
     }
     if(typeof dlg.showModal==='function') dlg.showModal();
     else dlg.setAttribute('open','');
-    restoreScroll();
     if(e && e.detail>0){ dlg.tabIndex=-1; focusNoScroll(dlg); }
     lock();
   });
@@ -2509,7 +2534,6 @@ dialog.case-detail::backdrop{display:none}
   });
   dlg.addEventListener('close',function(){
     lock();
-    restoreScroll();
     if(typeof trigger.focus==='function') focusNoScroll(trigger);
   });
   var copyBtn=dlg.querySelector('.wx-copy');
@@ -2844,7 +2868,7 @@ dialog.case-detail::backdrop{display:none}
   bar.setAttribute('aria-label','快速联系');
   bar.innerHTML=
     '<div class="conv-lead">'+
-      '<span class="conv-person"><span class="conv-deco" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/conv-avatar.png" alt=""></span>'+
+      '<span class="conv-person"><span class="conv-deco" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/conv-avatar.webp" alt="" decoding="async"></span>'+
       '<div class="conv-copy"><strong>期待加入您的团队</strong><span>有合适岗位或项目，欢迎与我联系</span></div>'+
     '</div>'+
     '<div class="conv-methods">'+
