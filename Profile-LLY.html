@@ -558,9 +558,10 @@ footer{padding:36px 0;text-align:center;font-size:var(--fs-sm);color:var(--color
   .nav-links a{display:block;padding:16px 0;font-size:var(--fs-body)}
   .nav-links a::after{display:none}
   section{padding:56px 0}
-  .hero-grid{grid-template-columns:1fr;row-gap:24px}
-  .hero-head,.avatar,.hero-body{grid-column:1;grid-row:auto}
-  .avatar{width:var(--avatar-size);margin:0 auto;justify-self:center}
+  .hero-grid{grid-template-columns:minmax(0,1fr) var(--avatar-size);column-gap:16px;row-gap:24px;align-items:center}
+  .hero-head{grid-column:1;grid-row:1}
+  .avatar{grid-column:2;grid-row:1;width:100%;margin:0;justify-self:end}
+  .hero-body{grid-column:1 / -1;grid-row:2}
   .hero h1{font-size:38px}
   .works{grid-template-columns:1fr}
   .hero-actions .btn{padding:0 20px;font-size:var(--fs-base)}
@@ -809,7 +810,7 @@ html.js-atmosphere .reveal.is-visible{opacity:1;transform:none}
   --ls-tight:-0.04em;--ls-snug:-0.02em;--ls-normal:0;--ls-wide:0.12em;
   --radius-sm:10px;--radius-md:16px;--radius-card:24px;--radius-sheet:20px;--radius-pill:100px;
   --sp-1:8px;--sp-2:12px;--sp-3:16px;--sp-4:20px;--sp-5:24px;--sp-6:32px;--sp-7:40px;--sp-8:48px;
-  --section-y:112px;--header-h:86px;--motion:.18s ease;
+  --section-y:112px;--header-h:72px;--motion:.18s ease;
   /* 颜色令牌补充（批次2）：值取自原硬编码，替换后视觉零变化 */
   --color-surface-hover:#F5F7FA; /* 雾面浅底：按钮/标签/关闭 hover 及默认浅底共用 */
   --color-ink-hover:#1b2431;     /* 深色按钮 hover */
@@ -819,6 +820,9 @@ html.js-atmosphere .reveal.is-visible{opacity:1;transform:none}
   --color-surface-glass:rgba(255,255,255,.92); /* 导航毛玻璃底 */
   --color-on-surface-soft:rgba(255,255,255,.7); /* 深色底上的弱化文字 */
 }
+/* 导航栏高度按端区分：移动端 ≤900px 用上面基准 64px，PC 端 ≥901px 用 84px。
+   进度条 top / nav 高度 / 抽屉 padding / 锚点偏移 / 网格线全部走 --header-h 令牌，自动按端生效 */
+@media(min-width:901px){:root{--header-h:84px}}
 body{font-size:var(--fs-lg)}
 /* 顶部导航：胶囊化、统一字号 */
 .nav{height:var(--header-h)}
@@ -859,8 +863,9 @@ header.scrolled .brand-avatar{width:38px;height:38px;margin-right:12px}
   .nav-links li:first-child{border-top:0}
   .nav-links a{min-height:64px;display:flex;align-items:center;padding:0;font-size:var(--fs-body);border-bottom:0}
   .nav-links a.active{background:transparent;color:var(--color-secondary);font-weight:400;box-shadow:none}
-  /* 关闭 ICON 对齐原汉堡中心：top/right 跟随页面留白令牌，尺寸同 46px */
-  .nav-drawer-head{display:block;position:absolute;top:var(--page-pad);right:var(--page-pad);border-top:0!important}
+  /* 关闭 ICON 与展开 ICON 视觉重合：两者同为 46px，垂直中心都落在导航高度的一半，
+     right 跟随页面留白令牌。top 绑定 --header-h，改导航高度时两者自动同步，不再错位。 */
+  .nav-drawer-head{display:block;position:absolute;top:calc((var(--header-h) - 46px)/2);right:var(--page-pad);border-top:0!important}
   .nav-drawer-close{
     width:46px;height:46px;padding:0;background:transparent;
     border:1px solid var(--color-border);border-radius:var(--radius-pill);
@@ -996,7 +1001,8 @@ footer{padding:44px 0 32px;font-size:var(--fs-base);border-top:1px solid var(--c
 }
 @media(max-width:600px){
   .hero{--avatar-size:clamp(104px,28vw,128px);--glow-size:clamp(240px,62vw,340px)}
-  .hero-badge{right:-14px;bottom:-18px}
+  /* 徽标右边缘与页面留白对齐：头像右缘已在 page-pad 处，徽标 right:0 即距屏幕 = --page-pad */
+  .hero-badge{right:0;bottom:-18px}
 }
 
 /* 焦点态统一：取消全局外扩矩形框，改用组件内部反馈保留键盘可定位性 */
@@ -2393,35 +2399,50 @@ dialog.case-detail::backdrop{display:none}
     }
     var handle=dlg.querySelector('.sheet-handle');
     if(!handle) return;
-    var startY=0,delta=0,dragging=false,suppressClick=false;
+    var startY=0,startX=0,delta=0,decided=false,dragging=false,suppressClick=false;
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-    handle.addEventListener('touchstart',function(e){
-      if(!sheetPortrait.matches) return;
-      startY=e.touches[0].clientY;delta=0;
-      dragging=(dlg.scrollTop<=1); /* 仅内容在顶部才进入下拉手势 */
-      if(dragging){ dlg.style.transition='none'; }
+    /* 下拉关闭绑到整个弹框内容区：内容滚到顶部后，向下拖动任意位置均可关闭。
+       横向滑动（图集翻页）与纵向滚动交由各自逻辑，不在此接管。 */
+    dlg.addEventListener('touchstart',function(e){
+      if(!sheetPortrait.matches||e.touches.length!==1||!dlg.open) return;
+      startY=e.touches[0].clientY;startX=e.touches[0].clientX;
+      delta=0;decided=false;dragging=false;
     },{passive:true});
-    handle.addEventListener('touchmove',function(e){
-      if(!dragging||!sheetPortrait.matches) return;
-      delta=e.touches[0].clientY-startY;
-      if(delta<0) delta=0; /* 只响应向下 */
+    dlg.addEventListener('touchmove',function(e){
+      if(!sheetPortrait.matches||e.touches.length!==1||!dlg.open) return;
+      var dy=e.touches[0].clientY-startY,dx=e.touches[0].clientX-startX;
+      if(!decided){
+        if(Math.abs(dy)<8&&Math.abs(dx)<8) return; /* 位移太小，暂不判定 */
+        decided=true;
+        /* 仅「内容在顶部 + 明确向下 + 纵向主导」时接管为下拉关闭 */
+        dragging=(dlg.scrollTop<=1&&dy>0&&Math.abs(dy)>Math.abs(dx));
+        if(dragging) dlg.style.transition='none';
+      }
+      if(!dragging) return;
+      delta=dy>0?dy:0; /* 只响应向下 */
       if(e.cancelable) e.preventDefault();
       dlg.style.transform='translateY('+delta+'px)';
     },{passive:false});
-    handle.addEventListener('touchend',function(){
+    dlg.addEventListener('touchend',function(){
       if(!dragging) return;
       dragging=false;
-      var shouldClose=delta>90;
-      dlg.style.transition='transform .22s ease-out';
-      dlg.style.transform=''; /* 先回弹 */
-      if(shouldClose){
-        suppressClick=true;
+      suppressClick=true; /* 拖动过就抑制随后的合成 click，避免把手处误关闭 */
+      if(delta>90){
+        /* 顺势滑出：从当前手指位置继续下滑至屏幕外，动画结束再关闭，避免"回弹+停顿"的卡顿感 */
+        var exitY=dlg.getBoundingClientRect().height+Math.max(0,dlg.getBoundingClientRect().bottom);
         if(reduce.matches) doClose(dlg);
-        else window.setTimeout(function(){ doClose(dlg); },140); /* 等回弹动画 */
+        else{
+          dlg.style.transition='transform .26s cubic-bezier(.22,.61,.36,1)';
+          dlg.style.transform='translateY('+exitY+'px)';
+          window.setTimeout(function(){ doClose(dlg); },260); /* 与滑出动画同步 */
+        }
+      }else{
+        dlg.style.transition='transform .22s ease-out';
+        dlg.style.transform=''; /* 未达阈值：回弹到原位，不关闭 */
       }
     });
     handle.addEventListener('click',function(){
-      if(suppressClick){ suppressClick=false; return; }
+      if(suppressClick){ suppressClick=false; return; } /* 刚下拉过，忽略合成 click */
       doClose(dlg); /* 点把手也可关闭；桌面把手隐藏，不会触发 */
     });
   });
@@ -2497,30 +2518,43 @@ dialog.case-detail::backdrop{display:none}
   if(handle){
     var sheetPortrait=window.matchMedia('(max-width:600px) and (orientation:portrait)');
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-    var startY=0,delta=0,dragging=false,suppressClick=false;
-    handle.addEventListener('touchstart',function(e){
-      if(!sheetPortrait.matches) return;
-      startY=e.touches[0].clientY;delta=0;
-      dragging=(dlg.scrollTop<=1);
-      if(dragging){ dlg.style.transition='none'; }
+    var startY=0,startX=0,delta=0,decided=false,dragging=false,suppressClick=false;
+    /* 下拉关闭绑到整个弹框内容区（同案例弹框）：内容在顶部时向下拖任意位置关闭 */
+    dlg.addEventListener('touchstart',function(e){
+      if(!sheetPortrait.matches||e.touches.length!==1||!dlg.open) return;
+      startY=e.touches[0].clientY;startX=e.touches[0].clientX;
+      delta=0;decided=false;dragging=false;
     },{passive:true});
-    handle.addEventListener('touchmove',function(e){
-      if(!dragging||!sheetPortrait.matches) return;
-      delta=e.touches[0].clientY-startY;
-      if(delta<0) delta=0;
+    dlg.addEventListener('touchmove',function(e){
+      if(!sheetPortrait.matches||e.touches.length!==1||!dlg.open) return;
+      var dy=e.touches[0].clientY-startY,dx=e.touches[0].clientX-startX;
+      if(!decided){
+        if(Math.abs(dy)<8&&Math.abs(dx)<8) return;
+        decided=true;
+        dragging=(dlg.scrollTop<=1&&dy>0&&Math.abs(dy)>Math.abs(dx));
+        if(dragging) dlg.style.transition='none';
+      }
+      if(!dragging) return;
+      delta=dy>0?dy:0;
       if(e.cancelable) e.preventDefault();
       dlg.style.transform='translateY('+delta+'px)';
     },{passive:false});
-    handle.addEventListener('touchend',function(){
+    dlg.addEventListener('touchend',function(){
       if(!dragging) return;
       dragging=false;
-      var shouldClose=delta>90;
-      dlg.style.transition='transform .22s ease-out';
-      dlg.style.transform='';
-      if(shouldClose){
-        suppressClick=true;
+      suppressClick=true;
+      if(delta>90){
+        /* 顺势滑出：与案例弹框同构，从当前位置下滑至屏幕外再关闭 */
+        var exitY=dlg.getBoundingClientRect().height+Math.max(0,dlg.getBoundingClientRect().bottom);
         if(reduce.matches) close();
-        else window.setTimeout(close,140);
+        else{
+          dlg.style.transition='transform .26s cubic-bezier(.22,.61,.36,1)';
+          dlg.style.transform='translateY('+exitY+'px)';
+          window.setTimeout(close,260);
+        }
+      }else{
+        dlg.style.transition='transform .22s ease-out';
+        dlg.style.transform='';
       }
     });
     handle.addEventListener('click',function(){
@@ -2533,6 +2567,7 @@ dialog.case-detail::backdrop{display:none}
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) close();
   });
   dlg.addEventListener('close',function(){
+    dlg.style.transform='';dlg.style.transition=''; /* 滑出关闭后复位，供下次打开（同案例弹框） */
     lock();
     if(typeof trigger.focus==='function') focusNoScroll(trigger);
   });
